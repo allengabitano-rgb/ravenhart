@@ -1658,14 +1658,14 @@ const patience=()=>S.lvl<20?12:10, stay=b=>(b.turn||0)-(b.ht||0), angry=b=>b.bos
 const TRAIT={
  boar:['Cornered','Below 30% health it hits 30% harder','Heal first, then finish it with one big hit'],
  slime:['Wet','Fire does not keep burning on it','Use anything except burning'],
- hornet:['First sting','It always strikes first','Guard in the first turn, or let Bram take the hits'],
+ hornet:['First sting','It always strikes first','Guard in the first turn'],
  stag:['Morning light','Your first attack does half damage','Open with something small'],
  wolf:['Night hunter','It hits 20% harder at night','Meet it by day'],
  wisp:['Cold touch','It heals from the damage it does to you','Light, or a shield'],
  toad:['Mud skin','It heals 5% every turn','Fire stops that'],
  tiger:['Last leap','Below 30% health every hit is critical','Heal first, then finish it with one big hit'],
  croc:['Thick scales','It takes 25% less damage','One earth skill or a hammer opens the scales'],
- adder:['Slow venom','While you are poisoned, healing does half','Wren cures poison'],
+ adder:['Slow venom','While you are poisoned, healing does half','Cure the poison'],
  moth:['Dazzling wings','One weapon attack in four misses','Use your skills'],
  mole:['Digs in','At half health it hides under the ground for one turn, then hits hard','Use that turn to heal. Earth skills still reach it'],
  lizard:['Hot skin','It burns you when you hit it with a weapon up close','Skills, bows and crossbows'],
@@ -1674,23 +1674,23 @@ const TRAIT={
  gull:['High in the air','One close attack in three misses','Skills, bows and crossbows'],
  bandit:['Quick fingers','He steals a potion once','Beat him and you get it back'],
  thief:['Quick feet','Nothing special. He is only hungry','Any attack'],
- knife:['Never still','Dodges most attacks','Wind, bullets, or Moll and Taro'],
- knight:['Bought armour','Armour stops most damage','Earth, a hammer, or Dunstan'],
- ledger:['Paid healers','Heals every turn','Fire, or Gorm'],
+ knife:['Never still','Dodges most attacks','Wind, or bullets'],
+ knight:['Bought armour','Armour stops most damage','Earth, or a hammer'],
+ ledger:['Paid healers','Heals every turn','Fire'],
  hunter:['Smells blood','Hits 20% harder when you are below half health','Stay healthy'],
  rival:['Long speeches','He breaks your focus and takes mana','Use your weapon'],
- dguard:['Ashen plate','Armour stops most damage','Earth, a hammer, or Dunstan'],
+ dguard:['Ashen plate','Armour stops most damage','Earth, or a hammer'],
  moll:['Never still','Dodges most attacks, and wears armour','Wind first, then earth or a hammer'],
- thorne:['Paid healers','Heals every turn','Fire, or Gorm'],
+ thorne:['Paid healers','Heals every turn','Fire'],
  dragon:['Old scales','The same element twice in a row does half damage. A weapon counts as steel','Change between skills and weapon'],
  hydra:['It grows back','Every head grows back once with 30% health','Make sure it is burning when it falls'],
  ozrith:['Honour','He waits while you heal, up to 3 times. He stops when he respects you','Do not hurry'] };
 // one skill that a boss or a villain keeps for the right moment. The turn before, you are warned
 const SIG={
- moll:['No Time to Drink','If you drink a potion while she watches, she strikes twice','Let Wren heal you',()=>'Moll looks at your potions. “Thirsty?”'],
+ moll:['No Time to Drink','If you drink a potion while she watches, she strikes twice','Heal without a potion',()=>'Moll looks at your potions. “Thirsty?”'],
  thorne:['Call the Debt','All the mana you spent since he stepped forward comes back as damage','Guard, and use your weapon more',b=>`Thorne opens his book. “You owe ${b.owe||0}. I am collecting.”`],
  dragon:['Three Breaths','All three heads breathe on everybody: damage, poison and lost mana','Guard',()=>'All three heads breathe in. Together.'],
- hydra:['Venom Rain','It poisons everybody','Bring a healer, and guard',()=>'Three necks go straight up. Something green begins to drip.'],
+ hydra:['Venom Rain','It poisons everybody','Heal, and guard',()=>'Three necks go straight up. Something green begins to drip.'],
  ozrith:['The Old Way','A blow that also leaves him open for 2 turns','Guard, then attack',()=>'Ozrith lifts his sword with both hands. “Now. The old way.”'] };
 const wyrmK=b=>WYRMS.includes(b.boss)?b.boss:bare_(b.k), trOf=b=>TRAIT[wyrmK(b)], sigOf=b=>WYRMS.includes(b.boss)&&b.foes&&b.f!==b.foes.filter(f=>f.hp>0).pop()?undefined:SIG[wyrmK(b)], night=()=>S.min<360||S.min>1110;
 // how much of your hit goes through, and how hard the enemy hits back. b.tr remembers what already happened to this one enemy
@@ -2268,7 +2268,7 @@ Object.assign(FOES,{ iguard:{n:'Iron Guard',el:'earth',hp:104,at:15,pw:12,ag:7,x
 Object.assign(VIL,{coldseal:{lv:28,gap:3,team:()=>[['iguard',1,.75],['iguard',1,.75]]},minotaur:{lv:30,gap:4,team:()=>[]}});
 Object.assign(FIT,{beetle:{blunt:1.3,slash:.75,pierce:.9},imp:{pierce:1.2,shot:1.2},eel:{slash:1.3,blunt:.7},iguard:{blunt:1.3,slash:.7},minotaur:{pierce:1.25,blunt:.8}});
 
-Object.assign(TRAIT,{beetle:['Eats metal','Every hit makes your weapon dull three times as fast','Use your skills'],imp:['Last spark','It burns you when it falls','Finish it while you are healthy'],eel:['Pulls at your mana','Skills cost 40% more mana','Use your weapon'],iguard:['Solid iron','Armour stops most damage','Earth, a hammer, or Dunstan'],coldseal:['Cold armour','He takes 40% less damage until something burns him','Any fire: a skill, an edge, or Gorm'],minotaur:['Old anger','Hits 35% harder while you are below half health','Stay healthy']});
+Object.assign(TRAIT,{beetle:['Eats metal','Every hit makes your weapon dull three times as fast','Use your skills'],imp:['Last spark','It burns you when it falls','Finish it while you are healthy'],eel:['Pulls at your mana','Skills cost 40% more mana','Use your weapon'],iguard:['Solid iron','Armour stops most damage','Earth, or a hammer'],coldseal:['Cold armour','He takes 40% less damage until something burns him','Any fire'],minotaur:['Old anger','Hits 35% harder while you are below half health','Stay healthy']});
 Object.assign(SIG,{coldseal:['Under Seal','He hits you, and all of your skills have to wait 2 turns','Guard, and it is only 1 turn',()=>'Durgan Coldseal presses a stamp into blue wax. “Everything that you can do,” he says, “needs my permission.”'],minotaur:['Charge','He runs through whatever is in front of him','Guard, and he is stunned',()=>'The Minotaur lowers his head, and one foot scratches the stone.']});
 GUARD.minotaur={m:'mine',x:176,y:306,hi:['Something is breathing in the dark. It has horns, a miner’s helmet between them, and a map, which it is holding upside down. “I am not lost,” it says at once.','“Ninety years,” says the Minotaur. “They call me the Night Shift. I came in to look for the exit.” He folds the map. It does not want to be folded. “Do not tell me where it is. I have nearly got it.”'],ask:'“You have been looking at me as if you know the way. I find that very rude.”',
  win:'He sits down with a noise like a small landslide. “All right,” says the Minotaur. “Which way is it?” You point. He looks in that direction for a long time. “No,” he says. “That cannot be right.” He pushes a sack toward you, stands up, and walks off with great dignity into a dead end.',pay:()=>{ gain('star',1); gain('gold',3); S.sp+=2; sys('+2 skill points') }};
@@ -2368,7 +2368,7 @@ async function freeCamp(){ if(!S.q.iceSeen){ S.q.iceSeen=1; await say('','People
  S.q.icefree=1; save(); await say('','The last one runs. He runs straight over the dark ice, and that takes care of him. You put the chain on a stone, and hit it until your arms are numb. It breaks. For a moment nobody moves. They have forgotten how.'); await say('hakka','“Nineteen,” says a woman with grey ears. She holds on to your sleeve, and does not seem to know it. “We were forty-one. They took twenty-two down there. To dig. South-east, for a man in Ashveil who has never seen our faces.” She looks across the lake, at the smoke and the small lights. “We could see the fires,” says Hakka. “Every evening. We could hear them howl.”');
  await say('sui','A small child is standing on the ice in shoes made of sacks. “Did Fenja keep hers?” asks Sui. You give back the whistle with the nine notches. Sui blows it. It sounds like a bird with a cold. And from the shore, very far away, something that sounds just as bad answers.'); fame(14); return true }
 async function meetSkarn(){ if(!S.q.metSkarn){ S.q.metSkarn=1; await say('skarn','He is standing beside the ninth stone. He has swept it. Behind him, the nineteen are coming up from the shore, and doors are opening everywhere. “Three hundred and sixty,” says Skarn. “Food for two hundred. You have seen the book. I chose. Somebody had to, and then somebody had to know about it, and I made sure that it was only me.”'); if(party().includes('taro')) await say('taro','“You taught me that nobody hunts alone,” says Taro. His voice is not steady. “You could have ASKED us. We would have been hungry together. That is what a pack IS.”'); await say('skarn','“Yes,” says the old lion. “I know that now. I have known it every day for two years. But I cannot let you say it in front of them.” He picks up his spear, and he does it as if it were very heavy. A white bear stands up behind him, and an owl lands on the seat.') }
- if(await ask('skarn',`“Come, then,” he says. “Teach me something.” [Skarn Whitemane, level ${vilLv('skarn')}. You are level ${S.lvl}. An owl and a bear fight at the same time. He hits harder when you are below half health. Taro knows how he hunts]`,['Fight','Not today'])) return false; if(!await villain('skarn')) return false;
+ if(await ask('skarn',`“Come, then,” he says. “Teach me something.” [Skarn Whitemane, level ${vilLv('skarn')}. You are level ${S.lvl}. An owl and a bear fight at the same time. He hits harder when you are below half health.]`,['Fight','Not today'])) return false; if(!await villain('skarn')) return false;
  await say('skarn','The spear is lying in the snow. Skarn Whitemane sits down beside it, slowly, like somebody who has been standing for two years. “Good,” he says. “That was good. You keep your left side open.” Then he puts his hands over his face. Nobody in the whole square knows where to look.'); return true }
 async function nineHowls(){ if(S.min<1200) return await say('','People are carrying wood to the ring, and nobody is talking. They want everybody to be there. Come back after 20:00.'),false;
  await say('','All of them have come. Eight packs, standing behind eight stones. Nineteen people, who do not know where to stand. And Skarn, on his knees in the middle, beside the fire. “Eight packs are alive,” says somebody at last, very low. “Because of him. What do you do with that?” Nobody knows. They look at the stranger.');
@@ -2387,8 +2387,8 @@ FOES.overseer.fx=FOES.knight.fx||'thief'; FOES.skarn.fx=FOES.hunter?.fx||'thief'
 VIL.skarn={lv:34,gap:3,team:()=>[['owl',1,.75],['bear',1,.75]]};
 Object.assign(FIT,{bear:{pierce:1.25,blunt:.75},owl:{shot:1.35,pierce:1.15,blunt:.75},overseer:{blunt:1.15},skarn:{pierce:1.15}});
 
-Object.assign(TRAIT,{bear:['Winter fur','Water and wind skills do 40% less','Fire, earth, or a spear'],owl:['Steals your warmth','Every hit also costs you 4 energy','Finish it quickly'],overseer:['Good coat, bad manners','Carries a potion, and poison','Bring Wren, and no long fights'],skarn:['Smells weakness','Hits 35% harder while you are below half health','Heal early']});
-SIG.skarn=['Snow Stalk','He disappears, and strikes twice','Guard, or bring Taro. Taro finds him',()=>'The snow closes behind Skarn Whitemane. There are no footprints at all.'];
+Object.assign(TRAIT,{bear:['Winter fur','Water and wind skills do 40% less','Fire, earth, or a spear'],owl:['Steals your warmth','Every hit also costs you 4 energy','Finish it quickly'],overseer:['Good coat, bad manners','Carries a potion, and poison','No long fights'],skarn:['Smells weakness','Hits 35% harder while you are below half health','Heal early']});
+SIG.skarn=['Snow Stalk','He disappears, and strikes twice','Guard',()=>'The snow closes behind Skarn Whitemane. There are no footprints at all.'];
 // a fight in the snow: white ground, dark pines far away, and a grey sky
 function snowBg(H,hz,X,Y,x,y){ pxl('#b8cadc',0,0,vw,hz); pxl('#cddbe8',0,hz*.45,vw,hz*.6); for(let k=0;k<2;k++) for(let i=0;i<26;i++){ const a=i*vw/25+hash(i+k*40)*12-6, h=(k?20:13)+hash(i+k*30)*12; cx.fillStyle=k?'#5f7d8c':'#93adbd'; cx.beginPath(); cx.moveTo(a-7,hz+2); cx.lineTo(a,hz-h); cx.lineTo(a+7,hz+2); cx.fill(); pxl('#eef4f9',a-1,hz-h,2,4) } const icy=S.map==='ice'; pxl(icy?'#a9cfe4':'#e6eef6',0,hz,vw,vh-hz); for(let i=0;i<46;i++) pxl(icy?(i%3?'#bfe0f0':'#94bdd6'):i%3?'#f8fbfe':'#d0dcea',hash(i)*vw,hz+4+hash(i+60)*(H-hz),10+i%5*7,2); for(const [a,c,r] of [[X,Y,38],[x,y-2,44]]){ cx.fillStyle='#a8b8cc'; cx.beginPath(); cx.ellipse(a,c,r,r*.24,0,0,7); cx.fill(); cx.fillStyle=icy?'#d8eef8':'#ffffff'; cx.beginPath(); cx.ellipse(a,c-1,r-3,r*.24-2,0,0,7); cx.fill() } const t=RM?0:T0; for(let i=0;i<50;i++) pxl('#ffffff',(((i*53-t/(9+i%4*4))%vw)+vw)%vw,(i*37+t/(24+i%5*7))%H,1+i%2,1+i%2) }
 // ---------- Barrel Pass and Emberkeg: two families, one festival, and a cellar that is alive ----------
@@ -2502,7 +2502,7 @@ const kegDay=()=>clearRoad()&&!S.q.kegTip?(S.q.kegTip=1,['The dwarves have moved
 Object.assign(FOES,{ sourling:{n:'Sourling',el:'nature',hp:84,at:14,pw:11,ag:9,xp:34,img:[1152,0],fx:'slime',loot:[],mv:{hit:4,poison:1}}, oldsour:{n:'Old Sour',el:'nature',hp:150,at:16,pw:12,ag:6,xp:160,img:[1152,0],big:2,mind:0,fx:'slime',loot:[],mv:{hit:3,heavy:3,poison:2}} });
 VIL.oldsour={lv:30,gap:3,team:()=>[['sourling',0,.8],['sourling',0,.8]]};
 Object.assign(FIT,{sourling:{slash:1.2,blunt:.7},oldsour:{slash:1.15,blunt:.7}});
-Object.assign(TRAIT,{sourling:['Child of the mother','It poisons you','Bring Wren'],oldsour:['Gets used to everything','The same element twice in a row does only 40%. A weapon counts as steel','Change between skills and weapon']});
+Object.assign(TRAIT,{sourling:['Child of the mother','It poisons you','Cure the poison'],oldsour:['Gets used to everything','The same element twice in a row does only 40%. A weapon counts as steel','Change between skills and weapon']});
 SIG.oldsour=['Forty Years','Everything ferments: poison for you, and she heals 12%','Guard, and you do not swallow any of it',()=>'Old Sour breathes in, for a very long time. The barrels begin to creak.'];
 // ---------- Chief Aldric: how he becomes a father, his last evening, and what comes after ----------
 let eve=0; // the part of a scene that is playing. Not saved: a scene that was interrupted starts again
@@ -2713,7 +2713,7 @@ Object.assign(FIT,{root:{slash:1.3,pierce:.8},deer:{blunt:1},hollow:{blunt:1},ri
 
 Object.assign(TRAIT,{root:['Deep roots','Water, earth and wind skills do 40% less','Fire, or something with an edge'],deer:['Nothing inside','Weapons do half damage','Skills. Light is best'],hollow:['Nothing inside','Weapons do half damage','Skills. Light is best'],rider:['Trained by the church','Guards well, and carries a potion','Stay healthy for the one behind him'],vaelis:['The song goes on','She hits 6% harder every turn, up to 42%','A skill that stuns her starts the song again'],grell:['Judge of legends','The bigger your biggest legend, the harder he hits','Explain things to people, and stay modest']});
 SIG.vaelis=['Forget','She takes your last skill away for 3 turns, and half of the harm it did','Guard. Or use a skill first that you can do without',()=>'Vaelis plays one low note. You had a plan. What was it?'];
-SIG.grell=['White Fire','It burns every blessing and shield, and each one makes it worse','Have none of them. Guard, or put Caelan in front',()=>'Malachi Grell lifts the torch. The flame turns white, and very quiet.'];
+SIG.grell=['White Fire','It burns every blessing and shield, and each one makes it worse','Have none of them, and guard',()=>'Malachi Grell lifts the torch. The flame turns white, and very quiet.'];
 // ---------- Riverbend Walk and Coralmere: the city of shells, the poisoned bay, and the song that stopped in the middle of a word ----------
 const corQ=()=>S.qs.coral, corOpen=()=>typeof S!=='undefined'&&S&&(corQ()>=0||corQ()===-1), pure=()=>typeof S!=='undefined'&&S&&(corQ()>=10||corQ()===-1), corDone=()=>corQ()===-1;
 const FUME=HZ.bend.fume, AIRC=HZ.bay.air, KEG5=HZ.bay.keg, FILT=HZ.coral2.filt, SHIP=HZ.coral2.ship, cs=t=>()=>say('',t);
@@ -2931,7 +2931,7 @@ Object.assign(QUESTS,{ nacre:{n:'All is well',by:'marek',on:()=>corDone()&&nacQ(
   {d:'There is one more person who does not sleep. Visit the girl in the pink bubble in Pearl Row, and bring her 1 chocolate',to:'ondine',need:['chocolate',1],run:()=>theGirl()},
   {d:'Wait in front of the palace after 20:00, and follow the regent',at:['nac1',320,216],l:'Wait',run:()=>greyGloves()},
   {get d(){ return S.q.wallOpen?'Close the crack for King Oramis, at the bottom of the trench. You need 20 stone and 5 rope':'Go down into the trench, south of Pearl Row, to the very bottom. Bring three people, potions, 20 stone and 5 rope' },at:['trench',KING[0],KING[1]-8],l:'Go closer',run:()=>theWall()},
-  {d:'Regent Morwen is waiting in the palace. Bring Nerissa if you can, and two other people, and potions',at:['pearlhall',120,88],l:'Go to her',run:()=>meetMorwen()},
+  {d:'Regent Morwen is waiting in the palace. Bring people and potions',at:['pearlhall',120,88],l:'Go to her',run:()=>meetMorwen()},
   {d:'Make the antidote with Hespera. Bring 8 herbs, 4 wood for charcoal, and 2 milk',to:'hespera',run:()=>antidote()},
   {d:'Talk to King Oramis in the palace',to:'oramis',run:()=>judgment()},
   {d:'Ring the great bell of Nacre',at:['nac1',320,322],l:'Ring',run:()=>greatBell()},
@@ -2967,7 +2967,7 @@ async function theWall(){ if(!S.q.metKing){ S.q.metKing=1; await say('oramis','Y
  await labor(S.q.wall==='cement'?'Pouring, and waiting...':'One stone, and one more...',8,'stone'); thud(1); await say('oramis',S.q.wall==='cement'?'The grey mud runs into the crack, and it does what mud never does. It becomes rock. King Oramis knocks on it with one finger, and listens. “You have a STONE that you can POUR,” he says. “And you people build out of WOOD?”':'The last stone goes in. You tie it. You both listen. The wall does not shake any more.'); await say('oramis','Then he tries to step forward, and he cannot. He has forgotten how. You take both of his hands, and you pull. The coral on his back breaks with a sound like old bread. King Oramis falls on top of you, and he is unbelievably heavy, and he is laughing, or something close to it. “Oh,” he says. “Oh, that is so much better.”');
  await say('oramis','You tell him everything. He does not interrupt you. The fish swim out of his beard, one after another. “She is my sister,” says the king at last. “She held the rope for me when we were small. Forty years. She never let go.” He looks up, where it is dark. “I am too slow now. You will be there before me. Stop her. You will have to fight her, she does not know how to stop.” His hand is on your arm. “But bring her to me afterward. Do not bring me something that used to be her.”'); fame(16); return true }
 async function meetMorwen(){ if(!S.q.metMorwen){ S.q.metMorwen=1; await say('Regent Morwen','She is sitting on the smallest step of the throne, and not on the throne. The glass bottle lies in her lap. There is one drop in it. “You have been down there,” says Regent Morwen. “I heard the humming stop. I thought...” She presses her hand on her mouth. You say that he is alive. For one moment she closes her eyes, and she looks exactly like the girl in the bed.'); await say('Regent Morwen','Then she stands up. “It changes nothing. If I stop, she stops the bottle. If she stops the bottle, Ondine has nine days. I have counted them. I count everything.” The water in the hall begins to rise and fall, slowly, like something that breathes. “They are not in pain. Do you understand? Four hundred people, and not one of them is in pain. All is well. ALL IS WELL. I will sing for you now. You must be so tired.”') }
- if(await ask('Regent Morwen',`[Regent Morwen, level ${vilLv('morwen')}. You are level ${S.lvl}. A squid and a jelly fight at the same time. At high tide she hits hard, at low tide she is weak. Fire does little here. Her lullaby puts you to sleep. Nerissa knows how to answer it]`,['Fight','Not today'])) return false; if(!await villain('morwen')) return false;
+ if(await ask('Regent Morwen',`[Regent Morwen, level ${vilLv('morwen')}. You are level ${S.lvl}. A squid and a jelly fight at the same time. At high tide she hits hard, at low tide she is weak. Fire does little here. Her lullaby puts you to sleep.]`,['Fight','Not today'])) return false; if(!await villain('morwen')) return false;
  await say('Regent Morwen','Her voice breaks in the middle of the song. She tries again. She tries a third time. “Please,” says Morwen, and nobody could say to whom. The door opens. King Oramis is standing in it, holding on to the frame with both hands. He is still covered in coral. “You had the rope,” he says. It is not loud. “I waited for you to pull.” Then his sister sits down on the floor of her own palace, and she cries like somebody who has not been allowed to for five years.');
  const c=await ask('oramis','“I cannot judge this,” says the king. “She is my sister, and I have been a wall. You saw the city. What should happen first?”',['Cure her daughter, and let her tell us everything that she knows','Wake the city, and let the people decide about her']); S.q.morwen=c?'exposed':'witness';
  if(!c){ await say('Regent Morwen','She looks at you as if you had spoken in a foreign language. “First?” says Morwen. “You would do that FIRST?” She has the paper and the pen in her hands before you have finished. “Her name is Mirelle Nox. She is the physician of the Empress. The young man never gave me a name. I offered him soup once, because he looked so cold. He said that he has not been able to eat soup since spring. The maps are not his, he only carries them. I have the date of every barrel. I have her recipe. I copied it, one night, while she was washing her gloves.” She writes, and she does not cry any more. “I always wanted somebody to ask me,” she says.'); fav('ondine',10) }
@@ -2991,7 +2991,7 @@ VIL.morwen={lv:58,gap:4,team:()=>[['squid',0,.7],['jelly',0,.7]]};
 Object.assign(FIT,{jelly:{blunt:.7,pierce:1.25},crawler:{blunt:1.3,slash:.8},tmother:{blunt:1.3,slash:.8},morwen:{shot:1.15}});
 
 Object.assign(TRAIT,{jelly:['Made of light','Light skills do half damage','Something sharp and thin: a spear or a bow'],crawler:['Stone on its back','Blades slide off, and fire does 40% less','A hammer, or water'],tmother:['Stone on her back','Blades slide off, and fire does 40% less','A hammer, or water'],morwen:['The tide','High tide for two turns: she hits 30% harder. Then low tide for two turns: 25% weaker. Fire does 40% less','Guard and heal at high tide. Attack at low tide']});
-SIG.morwen=['Lullaby','You fall asleep: she strikes twice, and a companion sleeps, too','Guard. Or bring Nerissa',()=>'Regent Morwen begins to sing. It is a very beautiful song. You have never been so tired.'];
+SIG.morwen=['Lullaby','You fall asleep: she strikes twice, and a companion sleeps, too','Guard',()=>'Regent Morwen begins to sing. It is a very beautiful song. You have never been so tired.'];
 // ---------- Marta's last loaf, the King's Highway, and Highcrown: a white city with a red cross on every fourth door ----------
 const crownQ=()=>S.qs.crown, crownOn=()=>typeof S!=='undefined'&&S&&(crownQ()>=1||crownQ()===-1), inCity=()=>typeof S!=='undefined'&&S&&(crownQ()>=3||crownQ()===-1), curedC=()=>typeof S!=='undefined'&&S&&(crownQ()>=9||crownQ()===-1), crownDone=()=>crownQ()===-1;
 const TOLL=HZ.kingway.toll, SICKH=HZ.high1.sick, GRATE=HZ.high1.grate, RING=HZ.high2.ring, VALV=[HZ.drains.valve[1],HZ.drains.valve[2],HZ.drains.valve[0]], NEST=HZ.drains.nest, hs=t=>()=>say('',t);
@@ -3177,21 +3177,13 @@ Object.assign(TOUGHW,{dragon:{None:1.08,Law:1.16,Business:1.24,Engineering:1.24,
  warlord:{None:1.9,Law:1.9,Business:1.58,Engineering:2.15,Medicine:2.15},
  ozrith:{None:1.49,Law:1.16,Business:1.4,Engineering:1.68,Medicine:1.58}});
 // two companions who know how to fight a villain make the difference. The others still help, but the enemy is a third stronger
-const RIGHT={moll:[['bram','wren'],'Knives, from every side. Somebody has to stand in front, and somebody has to sew.'],thorne:[['gorm','dunstan'],'He buys healers and armour. Fire stops the healing, and a hammer opens the armour.'],
- dragon:[['dunstan','wren'],'Scales that only a hammer opens, and a breath that poisons everybody.'],hydra:[['gorm','wren'],'The necks grow back, unless they burn. Its poison needs a healer.'],ozrith:[['dunstan','wren'],'He is fair, and he is very strong. Bring a hammer and a healer.'],
- gpriest:[['gorm','wren'],'He prays, and his people heal. Fire makes him forget the words.'],warlord:[['gorm','wren'],'Troll wounds close, unless they burn. He throws people, and somebody has to pick them up.'],dopp:[['wren','taro'],'It copies you. It cannot copy a hunter who never misses, or a healer.'],
- crabq:[['dunstan','wren'],'A shell for a hammer, and a wave that hits everybody.'],minotaur:[['dunstan','wren'],'Horns, and skin like a wall. Bring a hammer and a healer.'],coldseal:[['gorm','wren'],'He wears ice. Gorm has hot coals. The rest is a matter for a healer.'],oldsour:[['gorm','wren'],'It is poison, and it burns well.'],
- skarn:[['taro','wren'],'He hunts in the snow, where you see nothing. Taro does not need to see.'],vaelis:[['taro','wren'],'Nobody can hit him, except a hunter who does not aim at what he sees.'],grell:[['dunstan','bram'],'His fire feeds on blessings, so do not bring any. Dunstan opens the armour, and Bram stands in front.'],
- crake:[['caelan','taro'],'He dodges, and he poisons. Bring good eyes and clean hands.'],ulver:[['dunstan','wren'],'Two marines in breastplates, and one very heavy shot. Bring a hammer and a healer.'],morwen:[['nerissa','caelan'],'She sings people to sleep. Nerissa knows the second voice.'],
- bull:[['dunstan','wren'],'All that steel. Bring somebody who works with steel.'],duke:[['gorm','bram'],'He hides behind people. Boiling soup finds all of them, and Bram does not move for a title.']};
-const know=b=>b.boss&&RIGHT[b.boss]?Math.min(2,(b.al||[]).filter(a=>RIGHT[b.boss][0].includes(a.k)).length):2;
+const RIGHT={moll:['bram','wren'],thorne:['gorm','dunstan'],dragon:['dunstan','wren'],hydra:['gorm','wren'],ozrith:['dunstan','wren'],gpriest:['gorm','wren'],warlord:['gorm','wren'],dopp:['wren','taro'],crabq:['dunstan','wren'],minotaur:['dunstan','wren'],coldseal:['gorm','wren'],oldsour:['gorm','wren'],skarn:['taro','wren'],vaelis:['taro','wren'],grell:['dunstan','bram'],crake:['caelan','taro'],ulver:['dunstan','wren'],morwen:['nerissa','caelan'],bull:['dunstan','wren'],duke:['gorm','bram']};
+// Siegfried is right everywhere, once he is a sword master
+const know=b=>b.boss&&RIGHT[b.boss]?Math.min(2,(b.al||[]).filter(a=>RIGHT[b.boss].includes(a.k)||a.k==='siegfried'&&S.sg.step>2).length):2;
 const kOut=b=>[.72,.86,1][know(b)], kIn=b=>[1.35,1.17,1][know(b)];
-// before a villain: the right people are named, and they can still come
+// before a villain: a word about the level. Who the right people are is never said, the player has to find out
 const wise=k=>Math.max(8,Math.round((VIL[k].lv-VIL[k].gap)/1.12)+1);
-async function whoComes(k,al){ const [L,why]=RIGHT[k]||[]; if(!L) return al; const has=al.map(a=>a.k), miss=L.filter(x=>!has.includes(x)), can=miss.filter(x=>pals().includes(x)), N=a=>a.map(x=>palN(x).split(' ')[0]).join(' and '), low=S.lvl<wise(k); if(!miss.length&&!low) return al;
- const keep=has.filter(x=>x==='siegfried'||L.includes(x)), rest=has.filter(x=>!keep.includes(x)), T=[...keep,...can,...rest].slice(0,3), O=[...(can.length?[[`Send for ${N(can)}`,1]]:[]),[can.length?'Keep my group':'Fight',2],['Not today',0]];
- const c=O[await ask('system',`${why} You are taking ${has.length?N(has):'nobody'}. [${[miss.length?(can.length?'':`${N(miss)} would help, but cannot come yet. `)+'Without the right people you hit weaker, and the enemy hits harder':'',low?`You are level ${S.lvl}. Level ${wise(k)} would be wise`:''].filter(Boolean).join('. ')}]`,O.map(o=>o[0]))][1];
- if(!c) return null; if(c===2) return al; S.party=T.filter(x=>PALS[x]); return T.map(x=>al.find(a=>a.k===x)||{k:x,hp:3}) }
+async function whoComes(k,al){ return S.lvl>=wise(k)||!await ask('system',`Something is wrong with this plan. [You are level ${S.lvl}. Level ${wise(k)} would be wise]`,['Fight','Not today'])?al:null }
 const guarded=b=>b.boss&&b.k===b.boss&&!WYRMS.includes(b.boss)&&b.team.length?.6:1;
 // class skills that hit every enemy. The others take a little more than half
 const WIDE=['firestorm','tribunal','knives','crash','hurricane','landslide','tectonic','colossus','epidemic','heaven'], wideOf=k=>WIDE.includes(k); for(const k of WIDE) if(SKILLS[k]) SKILLS[k].d+='. Hits every enemy';
