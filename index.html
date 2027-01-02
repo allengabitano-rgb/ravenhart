@@ -8322,7 +8322,7 @@ const HDG={"woods":{"m":["000000000000000","000000000000000","000000000000000","
 const hedgeOk=(x,y)=>{ const C=HCELL[S.map]; if(!C) return true; const q=(a,b)=>C[clamp(Math.floor(b/8),0,C.length-1)]?.[clamp(Math.floor(a/8),0,C[0].length-1)]; return !!q(x-3,y-1)&&!!q(x+3,y-1) };
 { const c0=clear; clear=(x,y,...r)=>(typeof S==='undefined'||!S||hedgeOk(x,y))&&c0(x,y,...r) }
 // an old save can stand where a tree is now: the nearest free place
-{ const u0=update; update=dt=>{ if(HCELL[S.map]&&!walkTo&&!siege&&!hedgeOk(S.x,S.y)){ out: for(let r=6;r<240;r+=6) for(let a=0;a<24;a++){ const x=Math.round(S.x+Math.cos(a*.262)*r), y=Math.round(S.y+Math.sin(a*.262)*r); if(clear(x,y)){ S.x=x; S.y=y; break out } } } return u0(dt) } }
+{ const u0=update; update=dt=>{ if(HCELL[S.map]&&!walkTo&&!siege&&!hedgeOk(S.x,S.y)){ out: for(let r=6;r<240;r+=6) for(let a=0;a<24;a++){ const x=Math.round(S.x+Math.cos(a*.262)*r), y=Math.round(S.y+Math.sin(a*.262)*r); if(clear(x,y)&&!(MAPS[S.map].exits||[]).some(e=>x>e[0]-8&&x<e[0]+e[2]+8&&y>e[1]-8&&y<e[1]+e[3]+8)){ S.x=x; S.y=y; break out } } } return u0(dt) } }
 { const d0=hidDraw; hidDraw=L=>{ d0(L); const H=HDG[S.map]; if(!H) return; for(const [k,x,y] of H.o){ if(x<cam[0]-26||x>cam[0]+vw+26||y<cam[1]-4||y>cam[1]+vh+52) continue; L.push([y,()=>{ const hide=Math.abs(S.x-x)<17&&S.y<y-1&&S.y>y-38&&(k<2||k>4&&k<13||k>18&&k<21); if(hide) cx.globalAlpha=.55; cx.drawImage(IMG.hedge,k*48,0,48,52,x-24,y-49,48,52); cx.globalAlpha=1 }]) } } }
 // ---------- the House of Every Word: what stands on the shelves. A string is only a title. A list is a book that one can open: [title, page, page ...] ----------
 // LIB9[floor] = the shelves of this floor, in the order of libshelves.json: [name of the shelf, ...books]
