@@ -4178,7 +4178,7 @@ const friendly=s=>s.heal||s.ward||s.cover||s.aid, mLv=a=>a.k==='siegfried'?S.sg.
 const mateMax=k=>Math.round((95+4.6*(k==='siegfried'?S.sg.lv:S.lvl))*wmOf(k).hp*(k==='siegfried'?.8+.2*sgPow():1)*WAR.mhp);
 const mendMate=(a,q)=>{ const n=Math.min(a.max-a.hp,Math.round(a.max*q)); if(n>0) a.hp+=n; return Math.max(0,n) };
 // how hard this group hits, and how much it can take
-const pressOf=b=>wxM(elNow(b),b)*(b.boss?dmgT9()*tough(b.boss)*WAR.vil[1]*kIn(b):b.grp?(.75+.3*grew())*WAR.den[1]*(1+.04*crew(b.al||[])):WAR.wild[1]*(1+WAR.many*crew(b.al||[])));
+const pressOf=b=>wxM(elNow(b),b)*(b.boss?tough(b.boss)*WAR.vil[1]*kIn(b):b.grp?(.75+.3*grew())*WAR.den[1]*(1+.04*crew(b.al||[])):WAR.wild[1]*(1+WAR.many*crew(b.al||[])));
 function lineUp(R){ const {i,used,me,cd,al,team=[],boss,grp,sneak,...a}=R, L=[a,...team], w=boss?WAR.vil:grp?WAR.den:WAR.wild; for(const f of L) f.hp=f.max=Math.max(1,Math.round(f.max*w[0])); const cut=boss||L.length<6?L.length:Math.ceil(L.length/2);
  return {stay:R.stay,goal:R.goal,spar:R.spar,roll:{},ahead:R.ahead,pal2:R.pal2||0,k:a.k,foes:L.slice(0,cut),next:L.slice(cut),wave:1,i,used:0,me:{},cd:{},boss,grp,sneak,turn:0,kl:[],al:(al||[]).slice(0,seatsN()).map(x=>{ const m=mateMax(x.k); return {k:x.k,hp:m,max:m,mp:100,cd:{}} })} }
 // what something from the item box does in a fight: hp and mp are parts of the whole, min is the least. Food is weaker than a potion
